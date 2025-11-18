@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            background: #242424;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .test-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 测试页面</h1>
+    <div class="test-card">
+        <h2>基本测试</h2>
+        <p>如果您能看到这个页面，说明服务器工作正常。</p>
+        <p>当前时间: <span id="time"></span></p>
+    </div>
+
+    <div class="test-card">
+        <h2>React应用测试</h2>
+        <p>如果您在 <a href="/">http://localhost:3003/</a> 看不到内容，请检查：</p>
+        <ul>
+            <li>浏览器控制台是否有错误（按F12）</li>
+            <li>React应用是否正确编译</li>
+            <li>CSS和JavaScript文件是否正确加载</li>
+        </ul>
+    </div>
+
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleString();
+        console.log('测试页面加载成功');
+    </script>
+</body>
+</html>
