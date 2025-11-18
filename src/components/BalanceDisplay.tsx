@@ -6,7 +6,7 @@ interface BalanceDisplayProps {
 }
 
 export function BalanceDisplay({ onAnimationTrigger }: BalanceDisplayProps) {
-  const { connected, publicKey, balance, getBalance, network, selectedAccount } = useWallet()
+  const { publicKey, balance, getBalance, network, selectedAccount } = useWallet()
   const [loading, setLoading] = useState(false)
 
   const getActualWalletAddress = () => {

@@ -48,7 +48,7 @@ const initialState = {
 
 export const useWalletStore = create<WalletState>()(
   devtools(
-    (set, get) => ({
+    (set) => ({
       ...initialState,
 
       // Setters

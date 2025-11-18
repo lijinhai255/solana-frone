@@ -1,10 +1,13 @@
-import React, { Suspense } from "react";
+import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
 import { Fox } from "./Fox";
 import Loader from "./Loader";
 
-export function ThreeScene({ currentAnimation }) {
+interface ThreeSceneProps {
+  currentAnimation?: string;
+}
+
+export function ThreeScene({ currentAnimation }: ThreeSceneProps) {
   return (
     <div className="fixed right-1/2 lg:right-1/3 top-1/2 transform -translate-y-1/2 translate-x-1/2 lg:translate-x-1/2 w-[400px] h-[500px] z-50">
       <Canvas camera={{ position: [0, 0, 5], fov: 75, near: 0.1, far: 1000 }} className="w-full h-full rounded-3xl">

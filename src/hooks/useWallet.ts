@@ -17,8 +17,7 @@ export function useWallet() {
     network,
     connected,
     connecting,
-    publicKey,
-    actions
+    publicKey
   } = walletStore
 
   const rpc = useMemo(() => {
@@ -299,7 +298,7 @@ export function useWallet() {
     signMessage,
     sendTransaction,
     switchNetwork,
-    setSelectedAccount: (account) => useWalletStore.getState().setSelectedAccount(account),
+    setSelectedAccount: (account: any) => useWalletStore.getState().setSelectedAccount(account),
 
     // Utils
     rpc,

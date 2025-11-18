@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useWallet } from "./hooks/useWallet";
 import { WalletConnect } from "./components/WalletConnect";
 import { BalanceDisplay } from "./components/BalanceDisplay";
@@ -10,17 +10,6 @@ import "./App.css";
 function App() {
   // 动画状态管理
   const [currentAnimation, setCurrentAnimation] = useState('idle');
-
-  // 临时测试：5秒后自动触发walk动画
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      console.log('🎯 测试触发walk动画');
-      setCurrentAnimation('walk');
-      setTimeout(() => setCurrentAnimation('idle'), 3000);
-    }, 5000);
-
-    return () => clearTimeout(timer);
-  }, []);
 
   const {
     connected,

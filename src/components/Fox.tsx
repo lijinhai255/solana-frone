@@ -1,17 +1,25 @@
-import React, { useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
-
+// @ts-ignore - Three.js types not available
+import * as THREE from 'three';
+// @ts-ignore - GLB file doesn't have type definitions
 import foxScene from '../assets/fox.glb';
 
-export function Fox({ currentAnimation, ...props }) {
-  const group = useRef();
+interface FoxProps {
+  currentAnimation?: string;
+  [key: string]: any;
+}
+
+export function Fox({ currentAnimation = 'idle', ...props }: FoxProps) {
+  const group = useRef<THREE.Group>(null);
   const { nodes, materials, animations } = useGLTF(foxScene);
   const { actions } = useAnimations(animations, group);
 
   useEffect(() => {
-    Object.values(actions).forEach((action) => action.stop());
-    if (actions[currentAnimation]) {
-      actions[currentAnimation].play();
+    Object.values(actions).forEach((action) => action?.stop());
+    const animation = currentAnimation || 'idle';
+    if (actions && actions[animation]) {
+      actions[animation].play();
     }
   }, [actions, currentAnimation]);
 
